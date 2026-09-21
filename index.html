@@ -1,279 +1,1040 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Para Elizabeth Valdivieso</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Elizabeth 💛</title>
+
 <style>
-  :root{
-    --bg1:#0f1026;
-    --bg2:#1a1b3a;
-    --accent:#ff7aa8;
-    --soft:#ffe6ef;
-    --glow:#ffd3e3;
-  }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
 
-  *{box-sizing:border-box}
-  html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-  body{
-  background: radial-gradient(1200px 700px at 50% -10%, #2b2d61 0%, var(--bg2) 45%, var(--bg1) 100%);
-  color:#fff;
-  overflow-y: auto;
-}
+    body {
+        overflow: hidden;
+        font-family: Georgia, "Times New Roman", serif;
+        background:
+            radial-gradient(circle at 50% 30%, rgba(255,200,70,.18), transparent 35%),
+            linear-gradient(160deg, #160d08, #2c1609 45%, #0e0907);
+        color: white;
+    }
 
-  /* Estrellitas en el fondo (sin canvas) */
-  .stars, .stars:after, .stars:before{
-    position:absolute; inset:0; content:"";
-    background-repeat:repeat;
-    opacity:.6;
-    animation: twinkle 12s linear infinite;
-  }
-  .stars{
-    background-image:
-      radial-gradient(2px 2px at 20% 30%, #fff9 40%, transparent 45%),
-      radial-gradient(1.5px 1.5px at 70% 60%, #fff7 40%, transparent 45%),
-      radial-gradient(1.8px 1.8px at 40% 80%, #fff8 40%, transparent 45%),
-      radial-gradient(1.2px 1.2px at 85% 25%, #fff6 40%, transparent 45%);
-    filter: drop-shadow(0 0 4px #fff5);
-  }
-  .stars:after{
-    background-image:
-      radial-gradient(1.4px 1.4px at 15% 70%, #fff8 40%, transparent 45%),
-      radial-gradient(1.6px 1.6px at 55% 20%, #fff7 40%, transparent 45%),
-      radial-gradient(1.2px 1.2px at 90% 75%, #fff6 40%, transparent 45%);
-    animation-duration: 16s;
-  }
-  .stars:before{
-    background-image:
-      radial-gradient(1px 1px at 30% 50%, #fff7 40%, transparent 45%),
-      radial-gradient(1.3px 1.3px at 75% 35%, #fff8 40%, transparent 45%),
-      radial-gradient(1.1px 1.1px at 50% 85%, #fff6 40%, transparent 45%);
-    animation-duration: 20s;
-  }
-  @keyframes twinkle{
-    0%{transform:translateY(0)}
-    50%{opacity:.7}
-    100%{transform:translateY(10px)}
-  }
+    /* ===============================
+       FONDO
+    =============================== */
 
-  .card{
-    position:relative;
-    max-width:780px;
-    margin:7vh auto 0;
-    background:linear-gradient(180deg,#ffffff10,#ffffff06);
-    border:1px solid #ffffff22;
-    border-radius:20px;
-    backdrop-filter: blur(8px);
-    padding:28px 20px 24px;
-    text-align:center;
-    box-shadow: 0 10px 40px #0006, inset 0 0 40px #ffffff07;
-  }
+    #fondo {
+        position: fixed;
+        inset: 0;
+        z-index: -5;
+        overflow: hidden;
+    }
 
-  h1{
-    font-weight:800; letter-spacing:.3px; margin:6px 0 4px; font-size:clamp(22px,5vw,34px);
-    text-shadow:0 2px 10px #0008;
-  }
-  .subtitle{
-    font-size:clamp(13px,3.6vw,16px); opacity:.9; color:#e7e7ff; margin-bottom:8px
-  }
+    #fondo::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 20% 80%, rgba(255,183,0,.12), transparent 25%),
+            radial-gradient(circle at 80% 20%, rgba(255,215,100,.10), transparent 30%);
+        animation: respirar 7s ease-in-out infinite alternate;
+    }
 
-  .type{
-    margin:18px auto 2px;
-    font-size:clamp(16px,4.8vw,21px);
-    line-height:1.45;
-    min-height:3.1em;
-    max-width: 620px;
-    white-space:pre-wrap;
-  }
+    @keyframes respirar {
+        from { opacity: .5; transform: scale(1); }
+        to   { opacity: 1; transform: scale(1.08); }
+    }
 
-  .heart{
-    display:inline-block;
-    width:14px;height:14px; margin:0 2px -1px;
-    background:
-      radial-gradient(circle at 35% 35%, var(--accent) 40%, transparent 41%) top left/50% 50% no-repeat,
-      radial-gradient(circle at 65% 35%, var(--accent) 40%, transparent 41%) top right/50% 50% no-repeat,
-      conic-gradient(from 45deg at 50% 65%, var(--accent) 0 180deg, transparent 0) bottom/100% 70% no-repeat;
-    filter: drop-shadow(0 0 6px var(--glow));
-    animation: beat 1.4s infinite ease-in-out;
-  }
-  @keyframes beat{
-    0%,100%{transform:scale(1)}
-    25%{transform:scale(1.15)}
-    50%{transform:scale(0.98)}
-    75%{transform:scale(1.12)}
-  }
+    /* ===============================
+       PÉTALOS
+    =============================== */
 
-  .cta{
-    margin:18px auto 8px;
-    display:inline-block;
-    border:none;
-    padding:12px 18px;
-    border-radius:999px;
-    background:linear-gradient(90deg,var(--accent), #ffa6c3 70%);
-    color:#311; font-weight:700;
-    box-shadow: 0 10px 24px #ff7aa855, 0 0 0 3px #ffffff1c inset;
-    cursor:pointer; transition: transform .12s ease, filter .2s ease;
-  }
-  .cta:active{ transform:scale(.98) }
-  .cta:hover{ filter:brightness(1.06) }
+    .petalo {
+        position: fixed;
+        top: -50px;
+        pointer-events: none;
+        z-index: 20;
+        animation: caer linear forwards;
+        filter: drop-shadow(0 0 5px rgba(255,193,7,.35));
+    }
 
-  .note{
-    margin:6px auto 0;
-    font-size:13px; opacity:.8; color:#f7f3ff;
-  }
+    @keyframes caer {
+        0% {
+            transform: translate3d(0,-10vh,0) rotate(0deg);
+            opacity: 0;
+        }
 
-  .footer{
-    margin-top:14px; font-size:12px; opacity:.7; color:#ddd;
-  }
+        10% {
+            opacity: .9;
+        }
 
-  /* Globitos suaves */
-  .bubbles{
-    pointer-events:none;
-    position:absolute; inset:0; overflow:hidden;
-  }
-  .bubble{
-    position:absolute; bottom:-50px; left:var(--x);
-    width:var(--s); height:var(--s);
-    border-radius:50%;
-    background: radial-gradient(circle at 30% 30%, #fff8, #ffffff10 60%);
-    filter: blur(0.2px);
-    animation: rise var(--t) linear infinite;
-  }
-  @keyframes rise{
-    to{ transform: translateY(-120vh) translateX(var(--dx)); opacity: .1 }
-  }
+        50% {
+            transform: translate3d(50px,50vh,0) rotate(180deg);
+        }
 
-  /* Mensaje final emergente */
-  .reveal{
-    margin:14px auto 0; padding:12px 14px;
-    border:1px dashed #ffffff4a; border-radius:14px;
-    max-width:600px; display:none;
-    background:#ffffff0c;
-  }
-  .reveal.show{ display:block; animation: pop .35s ease-out }
-  @keyframes pop{ from{ transform:scale(.96); opacity:0 } to{ transform:scale(1); opacity:1 }}
+        100% {
+            transform: translate3d(-40px,110vh,0) rotate(420deg);
+            opacity: .15;
+        }
+    }
 
-  /* Imagen escondida */
-  #photoReveal {
-    margin-top: 20px;
-    max-width: 100%;
-    max-height: 400px;
-    border-radius: 20px;
-    box-shadow: 0 6px 20px #ff7aa8cc;
-    display: none;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-  }
-  #photoReveal:hover {
-    transform: scale(1.05);
-  }
+    /* ===============================
+       PANTALLA INICIAL
+    =============================== */
 
-  /* Responsive spacing */
-  @media (max-width:420px){
-    .card{ margin:5vh 12px 0; padding:22px 14px }
-  }
+    #inicio {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+
+        background:
+            radial-gradient(circle at center, #3a210d, #130b07 75%);
+
+        transition: opacity 1.3s ease, visibility 1.3s;
+    }
+
+    .inicio-contenido {
+        padding: 35px;
+        max-width: 650px;
+        animation: aparecer 2s ease;
+    }
+
+    .florGrande {
+        font-size: 80px;
+        display: block;
+        margin-bottom: 15px;
+        animation: flotar 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 25px rgba(255,190,0,.35));
+    }
+
+    @keyframes flotar {
+        0%,100% { transform: translateY(0) rotate(-3deg); }
+        50% { transform: translateY(-15px) rotate(3deg); }
+    }
+
+    #inicio h1 {
+        font-size: clamp(38px, 8vw, 70px);
+        color: #ffd45a;
+        margin-bottom: 20px;
+    }
+
+    #inicio p {
+        color: #f4dfbd;
+        font-size: 19px;
+        line-height: 1.7;
+        margin-bottom: 35px;
+    }
+
+    button {
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+    }
+
+    .boton {
+        background: linear-gradient(135deg,#ffd84d,#e9a800);
+        color: #372000;
+        padding: 17px 32px;
+        border-radius: 40px;
+        font-size: 17px;
+        font-weight: bold;
+        box-shadow:
+            0 8px 30px rgba(255,185,0,.25),
+            inset 0 1px rgba(255,255,255,.7);
+
+        transition: .3s;
+    }
+
+    .boton:hover {
+        transform: translateY(-4px) scale(1.04);
+        box-shadow: 0 12px 35px rgba(255,185,0,.4);
+    }
+
+    /* ===============================
+       HISTORIA
+    =============================== */
+
+    #historia {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+    }
+
+    .pagina {
+        position: absolute;
+        inset: 0;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        padding: 35px;
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(80px) scale(.96);
+
+        transition:
+            opacity 1s ease,
+            transform 1s ease,
+            visibility 1s;
+    }
+
+    .pagina.activa {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0) scale(1);
+    }
+
+    .contenido {
+        max-width: 760px;
+        text-align: center;
+        position: relative;
+    }
+
+    .miniFlor {
+        font-size: 45px;
+        margin-bottom: 25px;
+        display: block;
+        animation: flotar 3s ease-in-out infinite;
+    }
+
+    .texto {
+        font-size: clamp(24px, 5vw, 42px);
+        line-height: 1.55;
+        color: #fff9e9;
+        text-shadow: 0 3px 20px rgba(0,0,0,.8);
+    }
+
+    .amarillo {
+        color: #ffd54f;
+        font-style: italic;
+    }
+
+    .nombre {
+        font-size: clamp(45px,8vw,75px);
+        color: #ffd34e;
+        margin-bottom: 25px;
+    }
+
+    .siguiente {
+        margin-top: 45px;
+        background: transparent;
+        color: #ffd966;
+        border: 1px solid rgba(255,217,102,.5);
+        padding: 13px 25px;
+        border-radius: 30px;
+        font-size: 15px;
+        transition: .3s;
+    }
+
+    .siguiente:hover {
+        background: rgba(255,215,80,.12);
+        transform: scale(1.05);
+    }
+
+    /* ===============================
+       INDICADORES
+    =============================== */
+
+    #indicadores {
+        position: fixed;
+        bottom: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 40;
+        display: flex;
+        gap: 8px;
+    }
+
+    .punto {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.25);
+        transition: .5s;
+    }
+
+    .punto.activo {
+        background: #ffd54f;
+        transform: scale(1.5);
+        box-shadow: 0 0 10px #ffd54f;
+    }
+
+    /* ===============================
+       MÚSICA
+    =============================== */
+
+    #controlMusica {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 200;
+
+        width: 45px;
+        height: 45px;
+
+        border-radius: 50%;
+        background: rgba(20,12,8,.55);
+        border: 1px solid rgba(255,213,79,.35);
+        color: #ffd54f;
+        font-size: 19px;
+        backdrop-filter: blur(10px);
+    }
+
+    /* ===============================
+       SORPRESA FINAL
+    =============================== */
+
+    #sorpresa {
+        position: fixed;
+        inset: 0;
+        z-index: 300;
+
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+
+        background:
+            radial-gradient(circle at center, #3c220e, #100906 75%);
+
+        opacity: 0;
+        visibility: hidden;
+        transition: 1.5s;
+
+        overflow-y: auto;
+        padding: 35px 20px 70px;
+    }
+
+    #sorpresa.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .tarjeta {
+        max-width: 650px;
+        width: 100%;
+        text-align: center;
+        animation: entradaFoto 1.5s ease;
+    }
+
+    @keyframes entradaFoto {
+        from {
+            opacity: 0;
+            transform: scale(.6) translateY(60px);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+
+    .fotoMarco {
+        width: min(520px, 90vw);
+        height: auto;
+        margin: 10px auto 0;
+        padding: 7px;
+        border-radius: 25px;
+        background: linear-gradient(
+            135deg,
+            #ffe07a,
+            #c88c12,
+            #fff0a8
+        );
+        box-shadow:
+            0 0 40px rgba(255,190,0,.35),
+            0 15px 50px rgba(0,0,0,.5);
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fotoFlotando 4s ease-in-out infinite;
+    }
+
+    .fotoMarco img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 68vh;
+        object-fit: contain;
+        object-position: center;
+        border-radius: 19px;
+    }
+
+    @keyframes fotoFlotando {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-8px) scale(1.01); }
+    }
+
+    .florFoto1,
+    .florFoto2 {
+        position: absolute;
+        font-size: 55px;
+        filter: drop-shadow(0 5px 8px rgba(0,0,0,.4));
+    }
+
+    .florFoto1 {
+        bottom: -20px;
+        left: -25px;
+        transform: rotate(-20deg);
+    }
+
+    .florFoto2 {
+        top: -22px;
+        right: -22px;
+        transform: rotate(20deg);
+    }
+
+    .mensajeFinal {
+        margin-top: 38px;
+        font-size: clamp(19px,4vw,27px);
+        line-height: 1.7;
+        color: #fff6dc;
+    }
+
+    .mensajeFinal strong {
+        color: #ffd54f;
+        font-size: 1.25em;
+    }
+
+    /* corazones */
+
+    .corazon {
+        position: fixed;
+        pointer-events: none;
+        z-index: 500;
+        animation: corazon 1.8s ease forwards;
+    }
+
+    @keyframes corazon {
+        from {
+            opacity: 1;
+            transform: translateY(0) scale(.7);
+        }
+
+        to {
+            opacity: 0;
+            transform: translateY(-150px) scale(1.7) rotate(25deg);
+        }
+    }
+
+    @media(max-width:600px) {
+
+        .texto {
+            font-size: 27px;
+        }
+
+        .pagina {
+            padding: 28px;
+        }
+
+        .florGrande {
+            font-size: 65px;
+        }
+    }
+
 </style>
 </head>
+
 <body>
-  <div class="stars"></div>
 
-  <div class="card" role="article" aria-label="Carta para Elizabeth">
-    <h1>Para Elizabeth Valdivieso - La chica que el destino quiso que la conociera</h1>
-    <div class="subtitle">Un pequeño detalle… de alguien que te soñó y se quedó pensando.</div>
+<div id="fondo"></div>
 
-    <div id="type" class="type" aria-live="polite"></div>
+<!-- MÚSICA ONLINE -->
+<audio id="musica" loop preload="auto">
+    <source
+      src="musica.mp3"
+      type="audio/mpeg">
+</audio>
 
-    <button class="cta" id="btn">Toca para ver el secreto</button>
+<button id="controlMusica" onclick="controlarMusica()">🎵</button>
 
-    <div id="reveal" class="reveal" aria-hidden="true">
-      <p style="margin:.2em 0 0">
-        Dicen que algunas miradas siguen a donde vayas, casi como la Mona Lisa.
-        La tuya, con esos <strong>ojos café claros</strong> y ese <strong>lunar en la mejilla</strong>,
-        tiene su propio ritmo: aparece en mis ideas, se cuela en mis bocetos
-        y deja una pregunta abierta que me encanta:
-        <em>¿qué historia........ jajaj no te voy a completar la frase jaja?</em> <span class="heart" aria-hidden="true"></span>
-      </p>
+
+<!-- ==========================================
+     PORTADA
+========================================== -->
+
+<section id="inicio">
+
+    <div class="inicio-contenido">
+
+        <span class="florGrande">🌻</span>
+
+        <h1>Para Elizabeth 💛</h1>
+
+        <p>
+            Hay encuentros que duran unos minutos...
+            <br>
+            pero se quedan en la memoria mucho más tiempo.
+        </p>
+
+        <button class="boton" onclick="comenzar()">
+            🌻 Abrir mi sorpresa
+        </button>
+
     </div>
 
-    <button class="cta" id="btnPhoto">Quieres ver algo que es semejante al sol?</button>
-    <center><img id="photoReveal" src="eli.jpeg" alt="Foto de Elizabeth Valdivieso" /></center>
+</section>
 
-    <div class="note">Pista: hay un detalle escondido que solo tú vas a notar cuando mire de cerca 😉</div>
-    <div class="footer">Hecho con una mezcla de café, risas y un poco de insomnio creativo.</div>
 
-    <div class="bubbles" id="bubbles" aria-hidden="true"></div>
-  </div>
+<!-- ==========================================
+     HISTORIA
+========================================== -->
+
+<main id="historia">
+
+    <!-- 1 -->
+
+    <section class="pagina activa">
+
+        <div class="contenido">
+
+            <span class="miniFlor">🌻</span>
+
+            <div class="texto">
+                <span class="amarillo">Elizabeth 💛</span>
+            </div>
+
+            <button class="siguiente" onclick="siguiente()">
+                Comenzar ✨
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- 2 -->
+
+    <section class="pagina">
+
+        <div class="contenido">
+
+            <span class="miniFlor">🌼</span>
+
+            <div class="texto">
+                Dicen que hay personas que llegan
+                <span class="amarillo">sin avisar</span>
+                y terminan convirtiendo un momento cualquiera
+                en un recuerdo imposible de olvidar.
+            </div>
+
+            <button class="siguiente" onclick="siguiente()">
+                Continuar 💛
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- 3 -->
+
+    <section class="pagina">
+
+        <div class="contenido">
+
+            <span class="miniFlor">🚌</span>
+
+            <div class="texto">
+                Yo solo iba
+                <span class="amarillo">camino a mi casa…</span>
+                <br><br>
+                y entre tantos lugares donde podía estar,
+                el destino decidió ponerte
+                <span class="amarillo">en aquel bus.</span>
+            </div>
+
+            <button class="siguiente" onclick="siguiente()">
+                Seguir ✨
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- 4 -->
+
+    <section class="pagina">
+
+        <div class="contenido">
+
+            <span class="miniFlor">✨</span>
+
+            <div class="texto">
+                No sé si fue casualidad,
+                pero desde aquel momento hubo algo de ti
+                que se quedó conmigo:
+                <br><br>
+
+                <span class="amarillo">
+                    tus ojitos hechiceros.
+                </span>
+            </div>
+
+            <button class="siguiente" onclick="siguiente()">
+                🌻
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- 5 -->
+
+    <section class="pagina">
+
+        <div class="contenido">
+
+            <span class="miniFlor">🌻</span>
+
+            <div class="texto">
+                Hoy,
+                <span class="amarillo">
+                    Solo quiero que este día sea muy especial,
+                </span>
+                quise regalarte algo diferente.
+            </div>
+
+            <button class="siguiente" onclick="siguiente()">
+                Continuar 💛
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- 6 -->
+
+    <section class="pagina">
+
+        <div class="contenido">
+
+            <span class="miniFlor">🌼</span>
+
+            <div class="texto">
+                Porque las flores algún día
+                <span class="amarillo">se marchitan,</span>
+                <br><br>
+
+                pero espero que nunca se borre de mi memoria
+                la forma tan inesperada y bonita
+                en que te conocí.
+            </div>
+
+            <button class="siguiente" onclick="siguiente()">
+                Hay algo más… 💛
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- 7 -->
+
+    <section class="pagina">
+
+        <div class="contenido">
+
+            <span class="miniFlor">💛</span>
+
+            <div class="texto">
+
+                Para ti,
+                <br>
+
+                <span class="nombre">
+                    Elizabeth.
+                </span>
+
+                <br>
+
+                La chica que convirtió un simple viaje
+                en una historia que todavía
+                <span class="amarillo">
+                    quiero seguir descubriendo.
+                </span>
+
+            </div>
+
+            <button
+                class="boton"
+                style="margin-top:45px"
+                onclick="mostrarSorpresa()">
+
+                Tengo algo más que decirte 💛
+
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<div id="indicadores"></div>
+
+
+<!-- ==========================================
+     FOTO FINAL
+========================================== -->
+
+<section id="sorpresa">
+
+    <div class="tarjeta">
+
+        <div class="fotoMarco">
+
+            <!--
+                COLOCA:
+                elizabeth.jpeg
+                EN LA MISMA CARPETA
+            -->
+
+            <img src="elizabeth.jpeg" alt="Elizabeth">
+
+            <span class="florFoto1">🌻</span>
+            <span class="florFoto2">🌻</span>
+
+        </div>
+
+        <div class="mensajeFinal">
+
+            <strong>Elizabeth 💛</strong>
+
+            <br><br>
+
+            Quizá aquel día yo solo iba camino a mi casa,
+            pero terminé encontrándome con alguien
+            que hizo que ese viaje fuera imposible de olvidar.
+
+            <br><br>
+
+            Y sí... creo que tus
+            <strong>ojitos hechiceros</strong>
+            tuvieron bastante que ver. ✨
+
+            <br><br>
+
+            Hoy solo quería sacarte una sonrisa
+            y recordarte que conocerte fue una de esas
+            bonitas casualidades que uno agradece que sucedan.
+
+            <br><br>
+
+            🌻
+
+            <br><br>
+
+            <strong>
+                Feliz y hermoso Día,
+                ojitos hechiceros.
+            </strong>
+
+            <br><br>
+
+            💛
+
+        </div>
+
+    </div>
+
+</section>
+
 
 <script>
-/* --- Texto con efecto máquina de escribir --- */
-const lines = [
-  "Elizabeth,",
-  "tus ojos café claros tienen ese efecto que no se aprende: te miran y el mundo baja el volumen.",
-  "y ese lunar en tu mejilla… firma de artista.",
-  "Te soñé, sí; y desde entonces, cada trazo busca esa mezcla de misterio y sonrisa que solo tú tienes."
-];
 
-const el = document.getElementById("type");
-let i = 0, j = 0;
+let paginaActual = 0;
 
-function typeLine(){
-  if(i >= lines.length) return;
-  const line = lines[i];
-  if(j <= line.length){
-    el.textContent = lines.slice(0,i).join("\n") + (i? "\n":"") + line.slice(0,j);
-    j++;
-    const speed = 28 + Math.random()*35; // ritmo humano
-    setTimeout(typeLine, speed);
-  }else{
-    i++; j = 0;
-    setTimeout(typeLine, 420);
-  }
-}
-typeLine();
+const paginas =
+    document.querySelectorAll(".pagina");
 
-/* --- Botón revelar --- */
-const btn = document.getElementById("btn");
-const reveal = document.getElementById("reveal");
-btn.addEventListener("click", ()=>{
-  reveal.classList.add("show");
-  reveal.setAttribute("aria-hidden","false");
-  btn.textContent = "Shh… guarda el secreto";
+const musica =
+    document.getElementById("musica");
+
+const indicadores =
+    document.getElementById("indicadores");
+
+
+/* ===============================
+   CREAR INDICADORES
+================================ */
+
+paginas.forEach((pagina, i) => {
+
+    const punto =
+        document.createElement("div");
+
+    punto.className = "punto";
+
+    if(i === 0)
+        punto.classList.add("activo");
+
+    indicadores.appendChild(punto);
+
 });
 
-/* --- Botón mostrar imagen --- */
-const btnPhoto = document.getElementById("btnPhoto");
-const photoReveal = document.getElementById("photoReveal");
-btnPhoto.addEventListener("click", () => {
-  if(photoReveal.style.display === "block"){
-    photoReveal.style.display = "none";
-    btnPhoto.textContent = "Quieres ver algo que es semejante al sol?";
-  } else {
-    photoReveal.style.display = "block";
-    btnPhoto.textContent = "Ocultar imagen";
-  }
-});
 
-/* --- Burbujas suaves ascendentes --- */
-const wrap = document.getElementById("bubbles");
-for(let k=0;k<22;k++){
-  const b = document.createElement("div");
-  b.className = "bubble";
-  const size = 8 + Math.random()*22;
-  b.style.setProperty("--s", size+"px");
-  b.style.setProperty("--x", (Math.random()*100)+"%");
-  b.style.setProperty("--dx", (Math.random()*40 - 20) + "px");
-  b.style.setProperty("--t", (12 + Math.random()*14) + "s");
-  wrap.appendChild(b);
+/* ===============================
+   COMENZAR EXPERIENCIA
+================================ */
+
+function comenzar(){
+
+    const inicio =
+        document.getElementById("inicio");
+
+    inicio.style.opacity = "0";
+    inicio.style.visibility = "hidden";
+
+    // Inicia la música romántica suavemente al tocar el botón.
+    musica.volume = 0;
+    musica.play().then(() => {
+        let volumen = 0;
+        const fade = setInterval(() => {
+            volumen = Math.min(volumen + 0.01, 0.32);
+            musica.volume = volumen;
+            if (volumen >= 0.32) clearInterval(fade);
+        }, 100);
+    }).catch(() => {});
+
+    crearExplosionFlores();
+
 }
 
-/* --- Pequeño guiño: cambia la nota tras unos segundos --- */
-setTimeout(()=>{
-  const note = document.querySelector(".note");
-  if(note){
-    note.textContent = "Si notas que te sigue la mirada… no es casualidad. Es parte del hechizo.";
-  }
-}, 6200);
+
+/* ===============================
+   CAMBIAR PÁGINA
+================================ */
+
+function siguiente(){
+
+    if(paginaActual >= paginas.length - 1)
+        return;
+
+    paginas[paginaActual]
+        .classList.remove("activa");
+
+    paginaActual++;
+
+    paginas[paginaActual]
+        .classList.add("activa");
+
+    actualizarIndicadores();
+
+    crearExplosionFlores();
+
+}
+
+
+function actualizarIndicadores(){
+
+    document
+        .querySelectorAll(".punto")
+        .forEach((punto,i) => {
+
+            punto.classList.toggle(
+                "activo",
+                i === paginaActual
+            );
+
+        });
+
+}
+
+
+/* ===============================
+   PÉTALOS
+================================ */
+
+function crearPetalo(){
+
+    const petalo =
+        document.createElement("div");
+
+    petalo.className = "petalo";
+
+    const flores =
+        ["🌼","🌻","💛"];
+
+    petalo.innerHTML =
+        flores[
+            Math.floor(
+                Math.random()*flores.length
+            )
+        ];
+
+    petalo.style.left =
+        Math.random()*100 + "vw";
+
+    petalo.style.fontSize =
+        (12 + Math.random()*20) + "px";
+
+    const duracion =
+        7 + Math.random()*7;
+
+    petalo.style.animationDuration =
+        duracion + "s";
+
+    document.body.appendChild(petalo);
+
+    setTimeout(
+        () => petalo.remove(),
+        duracion*1000
+    );
+
+}
+
+
+setInterval(crearPetalo, 450);
+
+
+/* ===============================
+   PEQUEÑA EXPLOSIÓN
+================================ */
+
+function crearExplosionFlores(){
+
+    for(let i=0;i<12;i++){
+
+        setTimeout(
+            crearPetalo,
+            i*80
+        );
+
+    }
+
+}
+
+
+/* ===============================
+   MÚSICA
+================================ */
+
+function controlarMusica(){
+
+    const boton =
+        document.getElementById("controlMusica");
+
+    if(musica.paused){
+
+        musica.play();
+        boton.innerHTML = "🎵";
+
+    }else{
+
+        musica.pause();
+        boton.innerHTML = "🔇";
+
+    }
+
+}
+
+
+/* ===============================
+   SORPRESA FINAL
+================================ */
+
+function mostrarSorpresa(){
+
+    document
+        .getElementById("sorpresa")
+        .classList.add("visible");
+
+    crearExplosionFlores();
+
+    for(let i=0;i<25;i++){
+
+        setTimeout(
+            crearCorazon,
+            i*100
+        );
+
+    }
+
+}
+
+
+/* ===============================
+   CORAZONES
+================================ */
+
+function crearCorazon(){
+
+    const corazon =
+        document.createElement("div");
+
+    corazon.className = "corazon";
+
+    corazon.innerHTML = "💛";
+
+    corazon.style.left =
+        Math.random()*100 + "vw";
+
+    corazon.style.top =
+        (50 + Math.random()*45) + "vh";
+
+    corazon.style.fontSize =
+        (15 + Math.random()*25) + "px";
+
+    document.body.appendChild(corazon);
+
+    setTimeout(
+        () => corazon.remove(),
+        1800
+    );
+
+}
+
+
+/* ===============================
+   CORAZONES AL TOCAR
+================================ */
+
+document.addEventListener(
+    "click",
+    function(e){
+
+        if(
+            e.target.tagName === "BUTTON"
+        ) return;
+
+        const corazon =
+            document.createElement("div");
+
+        corazon.className = "corazon";
+        corazon.innerHTML = "💛";
+
+        corazon.style.left =
+            e.clientX + "px";
+
+        corazon.style.top =
+            e.clientY + "px";
+
+        document.body.appendChild(corazon);
+
+        setTimeout(
+            () => corazon.remove(),
+            1800
+        );
+
+    }
+);
+
 </script>
+
 </body>
 </html>
-
